@@ -133,14 +133,14 @@
             padding: 15px
         }
 
-        /* ================= بنر اختصاصی Black Friday ================= */
+        /* ================= بنر اختصاصی حراج ================= */
         .bf-hero {
             position: relative;
             overflow: hidden;
             border-radius: 27px;
             color: #fff;
-            background: radial-gradient(115% 140% at 88% -18%, #3d0c12 0%, #1b0508 44%, #0a0a0c 100%);
-            border: 1px solid #2b2b31;
+            background: radial-gradient(115% 140% at 88% -18%, #047857 0%, #065f46 48%, #064e3b 100%);
+            border: 1px solid #047857;
             box-shadow: 0 18px 45px rgba(0, 0, 0, .3);
             min-height: 250px;
             display: flex;
@@ -160,7 +160,7 @@
             right: -12%;
             bottom: -58%;
             height: 62%;
-            background: linear-gradient(90deg, rgba(220, 38, 38, .8), rgba(120, 10, 20, .12));
+            background: linear-gradient(90deg, rgba(110, 231, 183, .55), rgba(16, 185, 129, .08));
             transform: skewY(-7deg) rotate(-3deg);
             opacity: .5
         }
@@ -190,8 +190,8 @@
             bottom: 9%;
             width: 86px;
             height: 86px;
-            border: 2px solid rgba(220, 38, 38, .62);
-            box-shadow: 0 0 28px rgba(220, 38, 38, .18), inset 0 0 18px rgba(220, 38, 38, .12);
+            border: 2px solid rgba(167, 243, 208, .62);
+            box-shadow: 0 0 28px rgba(110, 231, 183, .18), inset 0 0 18px rgba(110, 231, 183, .12);
             animation: bfSpin 26s linear infinite
         }
 
@@ -230,9 +230,9 @@
             gap: 7px;
             border-radius: 999px;
             padding: 5px 11px;
-            background: rgba(220, 38, 38, .16);
-            border: 1px solid rgba(220, 38, 38, .45);
-            color: #ffd9dc;
+            background: rgba(16, 185, 129, .18);
+            border: 1px solid rgba(167, 243, 208, .45);
+            color: #d1fae5;
             font-size: 10px;
             font-weight: 800
         }
@@ -241,7 +241,7 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #ef4444;
+            background: #6ee7b7;
             animation: bfPulse 2.8s ease-out infinite
         }
 
@@ -270,7 +270,7 @@
 
         .bf-title .t2 {
             font-size: clamp(36px, 12.5vw, 60px);
-            color: #ef2b45;
+            color: #a7f3d0;
             text-shadow: 0 8px 26px rgba(0, 0, 0, .55);
             animation: bfGlow 5.6s ease-in-out infinite
         }
@@ -280,7 +280,7 @@
             width: 76px;
             height: 4px;
             border-radius: 2px;
-            background: linear-gradient(90deg, #ef4444, rgba(239, 68, 68, 0));
+            background: linear-gradient(90deg, #a7f3d0, rgba(167, 243, 208, 0));
             transform: skewX(-32deg);
             animation: bfBar 6.4s ease-in-out infinite
         }
@@ -300,123 +300,8 @@
         }
 
         .bf-stat b {
-            color: #ff9aa7;
+            color: #a7f3d0;
             font-size: 14px
-        }
-
-        /* ===== تایمر شمارش معکوس Black Friday =====
-           بلوک مستقل، بلافاصله زیر بنر Hero. داخل خودش LTR است تا ترتیب
-           DAYS→HOURS→MINUTES→SECONDS و ارقام به‌هم نریزد. */
-        .bf-timer {
-            position: relative;
-            z-index: 2;
-            direction: ltr;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            width: 100%;
-            max-width: 100%;
-            margin-top: 10px;
-            padding: 9px 11px 10px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #0a0a0c 0%, #17171c 56%, #0c0c0f 100%);
-            border: 1px solid rgba(255, 255, 255, .12);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
-            overflow: hidden
-        }
-
-        .bf-timer::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, #dc2626, rgba(220, 38, 38, 0) 62%);
-            transform: skewX(-32deg);
-            transform-origin: left top
-        }
-
-        .bf-timer-grid {
-            display: flex;
-            align-items: stretch;
-            justify-content: space-between;
-            gap: 6px;
-            direction: ltr
-        }
-
-        .bf-unit {
-            display: flex;
-            flex: 1 1 0;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-width: 0;
-            padding: 3px 8px 4px;
-            border-radius: 9px;
-            background: rgba(255, 255, 255, .045);
-            border: 1px solid rgba(255, 255, 255, .07)
-        }
-
-        .bf-unit .num {
-            font-family: "Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif;
-            font-size: clamp(21px, 6.6vw, 30px);
-            font-weight: 900;
-            line-height: 1.2;
-            letter-spacing: .5px;
-            font-variant-numeric: tabular-nums;
-            direction: ltr;
-            color: #fff;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, .6)
-        }
-
-        .bf-unit .lbl {
-            font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
-            font-size: 8px;
-            font-weight: 700;
-            color: #a5a5b0;
-            letter-spacing: .9px;
-            text-transform: uppercase;
-            direction: ltr
-        }
-
-        /* روز و ساعت: سفید */
-        .bf-unit.u-days .num {
-            color: #fff
-        }
-
-        .bf-unit.u-hours .num {
-            color: #f2f2f5
-        }
-
-        /* دقیقه: طلایی */
-        .bf-unit.u-mins .num {
-            color: #f6c453;
-            text-shadow: 0 2px 12px rgba(246, 196, 83, .3)
-        }
-
-        /* ثانیه: قرمز روشن */
-        .bf-unit.u-secs .num {
-            color: #ff3049;
-            text-shadow: 0 2px 14px rgba(255, 48, 73, .4)
-        }
-
-        .bf-ended {
-            font-size: 10px;
-            font-weight: 900;
-            letter-spacing: 1.4px;
-            text-align: center;
-            color: #ff3049;
-            text-shadow: 0 2px 12px rgba(255, 48, 73, .35)
-        }
-
-        .bf-ended[hidden] {
-            display: none
-        }
-
-        .bf-timer.is-ended .bf-unit .num {
-            opacity: .5;
-            text-shadow: none
         }
 
         .bf-cta {
@@ -427,11 +312,11 @@
             border: 0;
             border-radius: 14px;
             padding: 11px 17px;
-            background: linear-gradient(135deg, #ef4444, #b01722);
+            background: linear-gradient(135deg, #10b981, #047857);
             color: #fff;
             font-size: 11.5px;
             font-weight: 900;
-            box-shadow: 0 10px 24px rgba(176, 23, 34, .35);
+            box-shadow: 0 10px 24px rgba(4, 120, 87, .3);
             transition: transform .18s ease, box-shadow .18s ease
         }
 
@@ -480,27 +365,27 @@
 
         @keyframes bfPulse {
             0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, .5)
+                box-shadow: 0 0 0 0 rgba(110, 231, 183, .5)
             }
 
             70% {
-                box-shadow: 0 0 0 9px rgba(239, 68, 68, 0)
+                box-shadow: 0 0 0 9px rgba(110, 231, 183, 0)
             }
 
             100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0)
+                box-shadow: 0 0 0 0 rgba(110, 231, 183, 0)
             }
         }
 
         .chip.chip-bf {
-            border-color: #111;
-            color: #111;
+            border-color: #047857;
+            color: #047857;
             letter-spacing: .3px
         }
 
         .chip.chip-bf.active {
-            background: #111;
-            border-color: #dc2626;
+            background: #047857;
+            border-color: #047857;
             color: #fff
         }
 
@@ -512,7 +397,7 @@
             }
 
             50% {
-                text-shadow: 0 8px 26px rgba(0, 0, 0, .55), 0 0 24px rgba(239, 43, 69, .5)
+                text-shadow: 0 8px 26px rgba(0, 0, 0, .55), 0 0 24px rgba(167, 243, 208, .5)
             }
         }
 
@@ -695,7 +580,7 @@
             white-space: nowrap
         }
 
-        /* ===== قاب حراج Black Friday =====
+        /* ===== قاب حراج محصولات =====
            حلقهٔ قرمز (border) و خط مشکی بیرونی (box-shadow) هر دو نرم
            کم‌رنگ/پررنگ می‌شوند، ولی با مدت و فاز مستقل تا هرگز دقیقاً
            هم‌زمان نباشند. هر محصول با --bf-d1/--bf-d2 فاز جدا دارد و
@@ -732,7 +617,7 @@
             animation-delay: var(--bf-d1, 0s), var(--bf-d2, -.6s)
         }
 
-        /* روبان مورب BLACK FRIDAY روی گوشهٔ بالا-چپ کارت‌های حراج */
+        /* روبان مورب نشان حراج روی گوشهٔ بالا-چپ کارت‌های حراج */
         .bf-ribbon {
             position: absolute;
             top: 0;
@@ -762,9 +647,9 @@
             text-align: center;
             white-space: nowrap;
             color: #fff;
-            background: linear-gradient(90deg, #141414 0%, #000 45%, #24070a 100%);
-            border-top: 1px solid #dc2626;
-            border-bottom: 1px solid #dc2626;
+            background: linear-gradient(90deg, #065f46 0%, #047857 45%, #064e3b 100%);
+            border-top: 1px solid #a7f3d0;
+            border-bottom: 1px solid #a7f3d0;
             box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
             transform: translate(-50%, -50%) translate(calc(var(--bf-r, 88px) * -0.24), calc(var(--bf-r, 88px) * -0.24)) rotate(-45deg)
         }
@@ -1037,37 +922,6 @@
                 font-size: 8px
             }
 
-            /* تایمر: نسخهٔ فشردهٔ موبایل، بدون کشیدگی و سرریز */
-            .bf-timer {
-                margin-top: 8px;
-                padding: 6px 7px 7px;
-                gap: 4px;
-                border-radius: 11px
-            }
-
-            .bf-timer-grid {
-                gap: 3px
-            }
-
-            .bf-unit {
-                padding: 2px 4px 3px;
-                border-radius: 7px
-            }
-
-            .bf-unit .num {
-                font-size: 17px;
-                letter-spacing: 0
-            }
-
-            .bf-unit .lbl {
-                font-size: 6.5px;
-                letter-spacing: .4px
-            }
-
-            .bf-ended {
-                font-size: 8px;
-                letter-spacing: .8px
-            }
         }
 
         @media(prefers-reduced-motion:reduce) {
@@ -1086,58 +940,6 @@
             }
         }
     
-
-        /* ================= اسلایدشوی هیرو =================
-           اسلاید پوستر مطلق است و در محاسبه ارتفاع هیرو دخالت نمی‌کند. */
-        #bfhero {
-            isolation: isolate;
-        }
-
-        #bfhero .bf-copy {
-            opacity: 1;
-            visibility: visible;
-            transition: opacity .65s ease, visibility 0s linear 0s;
-        }
-
-        #bfhero .bf-poster-slide {
-            position: absolute;
-            inset: 0;
-            z-index: 5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #09090b;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity .65s ease, visibility 0s linear .65s;
-        }
-
-        #bfhero .bf-poster-slide img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            object-position: center;
-        }
-
-        #bfhero.is-poster .bf-copy {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity .65s ease, visibility 0s linear .65s;
-        }
-
-        #bfhero.is-poster .bf-poster-slide {
-            opacity: 1;
-            visibility: visible;
-            transition: opacity .65s ease;
-        }
 
         /* ================= سبد خرید و پرداخت ================= */
         .cart-trigger {
@@ -1197,8 +999,32 @@
         .card-cart-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
         .product-modalbox { width: min(620px, 100%); }
-        .product-detail-photo { position: relative; margin-top: 13px; width: 100%; max-height: 320px; aspect-ratio: 1.4; display: grid; place-items: center; overflow: hidden; border-radius: 17px; background: #f6f8f7; }
-        .product-detail-photo img { width: 100%; height: 100%; object-fit: contain; }
+        /* تصویر جزئیات بدون قاب با ارتفاع ثابت؛ کل عکس با نسبت اصلی نمایش داده می‌شود. */
+        .product-detail-photo {
+            position: relative;
+            margin-top: 13px;
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            max-height: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            border-radius: 17px;
+            background: #f6f8f7;
+        }
+        .product-detail-photo img {
+            display: block;
+            width: auto !important;
+            height: auto !important;
+            max-width: 100% !important;
+            max-height: min(65vh, 520px) !important;
+            object-fit: contain !important;
+            object-position: center !important;
+            transform: none !important;
+            flex: 0 1 auto;
+        }
         .product-detail-fallback { color: #89948f; font-size: 11px; }
         .product-detail-price { margin-top: 13px; color: #047857; font-size: 17px; font-weight: 900; }
         .product-detail-old-price { margin-right: 8px; color: #89948f; font-size: 11px; text-decoration: line-through; text-decoration-color: #dc2626; }
@@ -1337,8 +1163,6 @@
         }
 
         @media(prefers-reduced-motion:reduce) {
-            #bfhero .bf-copy,
-            #bfhero .bf-poster-slide,
             .cart-toast { transition: none !important; }
         }
 
@@ -1363,40 +1187,24 @@
     </header>
 
     <section class="wrap">
-        <section class="bf-hero" id="bfhero" role="region" aria-label="فروش ویژه Black Friday">
+        <section class="bf-hero" id="bfhero" role="region" aria-label="حراج ویژه محصولات">
             <span class="bf-deco d1" aria-hidden="true"></span>
             <span class="bf-deco d2" aria-hidden="true"></span>
             <span class="bf-deco d3" aria-hidden="true"></span>
             <span class="bf-deco d4" aria-hidden="true"></span>
-            <span class="bf-ghost" aria-hidden="true">BLACK FRIDAY</span>
+            <span class="bf-ghost" aria-hidden="true">حراج ویژه</span>
 
             <div class="bf-copy">
-                <span class="bf-kicker"><span class="bf-dot" aria-hidden="true"></span>فروش ویژه — Black Friday</span>
-                <h1 class="bf-title"><span class="t1">BLACK</span><span class="t2">FRIDAY</span></h1>
+                <span class="bf-kicker"><span class="bf-dot" aria-hidden="true"></span>فروش ویژه محصولات منتخب</span>
+                <h1 class="bf-title"><span class="t1">حراج</span><span class="t2">ویژه</span></h1>
                 <span class="bf-bar" aria-hidden="true"></span>
-                <p class="bf-sub">تخفیف‌های Black Friday روی محصولات انتخاب‌شدهٔ هایپرمارکت. برای دیدن کالاهای حراجی
-                    دکمهٔ زیر را بزنید یا از فیلتر «Black Friday» بالای فهرست استفاده کنید.</p>
+                <p class="bf-sub">محصولات منتخب هایپرمارکت با قیمت ویژه و تخفیف‌های جذاب. برای دیدن کالاهای حراجی
+                    دکمهٔ زیر را بزنید یا فیلتر «حراج» بالای فهرست را انتخاب کنید.</p>
                 <div class="bf-stat" id="bfstat"></div>
                 <button class="bf-cta" id="bfcta" type="button">مشاهده محصولات حراجی<span aria-hidden="true">←</span></button>
             </div>
 
-            <!-- اسلاید دوم: تصویر پوستر آماده؛ مسیر فایل در public/images قرار می‌گیرد. -->
-            <div class="bf-poster-slide" id="bfposterslide" aria-hidden="true">
-                <img src="/products/banner.jpg" alt="پوستر فروش ویژه Black Friday">
-            </div>
         </section>
-
-        <!-- تایمر شمارش معکوس: بلافاصله زیر بنر Hero -->
-        <div class="bf-timer" id="bftimer" role="timer" aria-live="off"
-            aria-label="شمارش معکوس پایان Black Friday">
-            <div class="bf-timer-grid">
-                <div class="bf-unit u-days"><b class="num" data-unit="days">00</b><span class="lbl">DAYS</span></div>
-                <div class="bf-unit u-hours"><b class="num" data-unit="hours">00</b><span class="lbl">HOURS</span></div>
-                <div class="bf-unit u-mins"><b class="num" data-unit="minutes">00</b><span class="lbl">MINUTES</span></div>
-                <div class="bf-unit u-secs"><b class="num" data-unit="seconds">00</b><span class="lbl">SECONDS</span></div>
-            </div>
-            <div class="bf-ended" id="bfended" hidden>BLACK FRIDAY ENDED</div>
-        </div>
 
         <div class="mini">
             <span>تعداد محصولات: <b id="total">0</b></span>
@@ -1496,7 +1304,7 @@
         };
         const order = ["همه", "حراج", "بهداشتی", "شوینده", "نوشیدنی", "مواد غذایی"];
         const isSale = p => p.oldPrice !== undefined && p.oldPrice !== null && p.oldPrice !== "" && Number(p.oldPrice) > Number(p.price);
-        const saleLabel = c => c === "همه" ? "همه محصولات" : (c === "حراج" ? "Black Friday" : info[c].title);
+        const saleLabel = c => c === "همه" ? "همه محصولات" : (c === "حراج" ? "حراج" : info[c].title);
         let active = "همه", q = "";
         const content = document.getElementById("content"), chips = document.getElementById("chips"), search = document.getElementById("search");
         const productModal = document.getElementById("productModal");
@@ -1740,7 +1548,7 @@
                     : `<b>${esc(Number(p.price).toLocaleString("fa-IR"))} تومان</b>`)
                 : "<span></span>";
 
-            return `<article class="card${sale ? " sale" : ""}" data-id="${esc(p.id)}" tabindex="0" aria-label="مشاهده جزئیات ${esc(p.name)}"${sale ? ` style="--bf-d1:${d1};--bf-d2:${d2}"` : ""}>${sale ? `<span class="bf-ribbon" aria-hidden="true"><i>BLACK FRIDAY</i></span>` : ""}<div class="photo"><img src="${esc(p.image || "")}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback">تصویر محصول در دسترس نیست</div><button class="card-cart-btn" type="button" data-card-action="add" data-id="${esc(p.id)}" aria-label="افزودن ${esc(p.name)} به سبد خرید" title="افزودن به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.1 10.4a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 7H6"/><circle cx="10" cy="19.5" r="1.2"/><circle cx="18" cy="19.5" r="1.2"/></svg></button></div><div class="body"><div class="title">${esc(p.name)}</div><div class="desc">${esc(p.description)}</div><div class="price-line">${priceMarkup}${sale ? `<span class="sale-badge">حراج</span>` : ""}<span class="stock-badge ${p.inStock === false ? "out" : ""}">${p.inStock === false ? "ناموجود" : "موجود"}</span></div><div class="more">مشاهده جزئیات ←</div></div></article>`;
+            return `<article class="card${sale ? " sale" : ""}" data-id="${esc(p.id)}" tabindex="0" aria-label="مشاهده جزئیات ${esc(p.name)}"${sale ? ` style="--bf-d1:${d1};--bf-d2:${d2}"` : ""}>${sale ? `<span class="bf-ribbon" aria-hidden="true"><i>حراج</i></span>` : ""}<div class="photo"><img src="${esc(p.image || "")}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="fallback">تصویر محصول در دسترس نیست</div><button class="card-cart-btn" type="button" data-card-action="add" data-id="${esc(p.id)}" aria-label="افزودن ${esc(p.name)} به سبد خرید" title="افزودن به سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.1 10.4a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L22 7H6"/><circle cx="10" cy="19.5" r="1.2"/><circle cx="18" cy="19.5" r="1.2"/></svg></button></div><div class="body"><div class="title">${esc(p.name)}</div><div class="desc">${esc(p.description)}</div><div class="price-line">${priceMarkup}${sale ? `<span class="sale-badge">حراج</span>` : ""}<span class="stock-badge ${p.inStock === false ? "out" : ""}">${p.inStock === false ? "ناموجود" : "موجود"}</span></div><div class="more">مشاهده جزئیات ←</div></div></article>`;
         }
 
         // اولویت حراج فقط در سطح «هر محصول» است (نه دسته‌بندی/زیرگروه):
@@ -1813,7 +1621,7 @@
                 }
                 content.innerHTML = categories.map(c => {
                     const a = orderBySale(saleItems.filter(p => p.category === c));
-                    return a.length ? section(info[c].title + " — Black Friday", info[c].desc, a.length, a) : "";
+                    return a.length ? section(info[c].title + " — حراج", info[c].desc, a.length, a) : "";
                 }).join("");
                 bindCards();
                 return;
@@ -1863,7 +1671,7 @@
         }
         loadProducts();
 
-        /* ================= بنر Black Friday: دکمهٔ فیلتر + آمار واقعی ================= */
+        /* ================= بنر حراج: دکمهٔ فیلتر + آمار واقعی ================= */
         (function () {
             const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             const cta = document.getElementById("bfcta");
@@ -1879,30 +1687,6 @@
 
 
 
-        /* ================= چرخش دو اسلاید هیرو =================
-           قاب و ارتفاع هیرو ثابت می‌ماند؛ تصویر پوستر در لایهٔ مطلق است. */
-        (function initHeroSlider() {
-            const hero = document.getElementById("bfhero");
-            const poster = document.getElementById("bfposterslide");
-            const image = poster && poster.querySelector("img");
-            const copy = hero && hero.querySelector(".bf-copy");
-            if (!hero || !poster || !image || hero.dataset.sliderInitialized === "true") return;
-            hero.dataset.sliderInitialized = "true";
-
-            let posterReady = image.complete && image.naturalWidth > 0;
-            image.addEventListener("load", () => { posterReady = true; });
-            image.addEventListener("error", () => { posterReady = false; hero.classList.remove("is-poster"); });
-
-            let showPoster = false;
-            window.setInterval(() => {
-                if (!posterReady) return;
-                showPoster = !showPoster;
-                hero.classList.toggle("is-poster", showPoster);
-                poster.setAttribute("aria-hidden", String(!showPoster));
-                if (copy) copy.setAttribute("aria-hidden", String(showPoster));
-            }, 5000);
-        })();
-
         /* بیشترین تخفیف از روی دادهٔ واقعی products.json محاسبه می‌شود (بدون دادهٔ ساختگی) */
         function heroStat() {
             const box = document.getElementById("bfstat");
@@ -1913,56 +1697,6 @@
             box.innerHTML = `بیشترین تخفیف: <b>٪${max.toLocaleString("fa-IR")}</b> · <b>${items.length.toLocaleString("fa-IR")}</b> کالای حراجی`;
         }
 
-        /* ================= تایمر شمارش معکوس Black Friday =================
-           پایان ثابت و مستقل از ساعت سیستم: چهارشنبه ۲ دسامبر ۲۰۲۶، ۲۳:۵۹:۵۹
-           به وقت ایران (Asia/Tehran = UTC+03:30). با رفرش صفحه از نو شروع نمی‌شود. */
-        (function () {
-            const box = document.getElementById("bftimer");
-            if (!box) return;
-            const END = Date.parse("2026-12-02T23:59:59+03:30");
-            const el = {
-                days: box.querySelector('[data-unit="days"]'),
-                hours: box.querySelector('[data-unit="hours"]'),
-                minutes: box.querySelector('[data-unit="minutes"]'),
-                seconds: box.querySelector('[data-unit="seconds"]')
-            };
-            const ended = document.getElementById("bfended");
-            const pad = n => String(n).padStart(2, "0"); // ارقام لاتین (LTR)
-            let timer = null;
-
-            function paint(d, h, m, s) {
-                el.days.textContent = pad(d);
-                el.hours.textContent = pad(h);
-                el.minutes.textContent = pad(m);
-                el.seconds.textContent = pad(s);
-            }
-
-            function tick() {
-                const left = END - Date.now();
-                if (left <= 0) { // پایان حراج: روی صفر متوقف می‌شود و پیام نمایش داده می‌شود
-                    paint(0, 0, 0, 0);
-                    box.classList.add("is-ended");
-                    if (ended) ended.hidden = false;
-                    clearTimeout(timer);
-                    timer = null;
-                    return;
-                }
-                const t = Math.floor(left / 1000);
-                paint(Math.floor(t / 86400), Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60);
-                timer = setTimeout(tick, 1000 - (Date.now() % 1000)); // هم‌تراز با ثانیهٔ بعد
-            }
-
-            tick();
-            document.addEventListener("visibilitychange", () => {
-                if (document.hidden) {
-                    clearTimeout(timer);
-                    timer = null;
-                } else if (!box.classList.contains("is-ended")) {
-                    clearTimeout(timer);
-                    tick();
-                }
-            });
-        })();
     </script>
 </body>
 
