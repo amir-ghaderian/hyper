@@ -2658,5 +2658,14 @@
     "price": 190000,
     "oldPrice": 220000,
     "inStock": true
+  },
+  {
+    "id": 1796498681173,
+    "name": "طی زمین شوی مستر اوکسی",
+    "category": "بهداشتی",
+    "description": "طی زمین شوی مستر اوکسی مدل MOPSET به همراه پک دستمال مرطوب 50 عددی",
+    "image": "./products/f6b3b755-b694-4e6d-bdab-44cf052b432f.jpg",
+    "price": 2500000,
+    "inStock": true
   }
 ]
