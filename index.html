@@ -248,7 +248,7 @@
       <div class="campaign-slider-heading"><strong>منتخب محصولات حراج</strong><span>قیمت قبل و بعد از تخفیف</span></div>
       <div class="campaign-slider-window"><div class="campaign-track campaign-track-left" id="campaignTrackLeft"></div></div>
       <div class="campaign-slider-window"><div class="campaign-track campaign-track-right" id="campaignTrackRight"></div></div>
-      <div class="campaign-rules"><span>شامل تمام محصولات فروشگاه</span><span>هر مشتری فقط یک عدد از هر محصول</span></div>
+      <div class="campaign-rules"><span>شامل تمام محصولات فروشگاه</span><span>امکان انتخاب چند عدد از هر محصول</span></div>
       <button class="campaign-enter-button" id="campaignEnter" type="button">مشاهده محصولات فروشگاه</button>
       <p class="campaign-time-note">شروع: ۶ دسامبر ۲۰۲۶، ساعت ۰۰:۰۰ · پایان: ۸ دسامبر، ساعت ۰۰:۰۰ · به وقت ایران</p>
     </section>
@@ -274,8 +274,6 @@
     // ساعت شروع و پایان کمپین بر اساس ساعت ایران (UTC+03:30)
     const FLASH_START=new Date("2026-12-06T00:00:00+03:30").getTime();
     const FLASH_END=new Date("2026-12-08T00:00:00+03:30").getTime();
-    const CAMPAIGN_ID="hyper-saeed-flash-30-20261206";
-    const USED_KEY=CAMPAIGN_ID+"-used-products";
     const SALE_RATE=.30;
     const faNumber=value=>Number(value||0).toLocaleString("fa-IR");
     const money=value=>faNumber(value)+" تومان";
@@ -290,14 +288,11 @@
 
     function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
     function showToast(message){const toast=document.getElementById("cartToast");toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);}
-    function getUsedProducts(){try{const value=JSON.parse(localStorage.getItem(USED_KEY)||"[]");return new Set(Array.isArray(value)?value.map(String):[])}catch{return new Set()}}
-    function saveUsedProducts(set){try{localStorage.setItem(USED_KEY,JSON.stringify([...set]))}catch{}}
-    function hasAlreadyUsed(id){return getUsedProducts().has(String(id))}
     function saveCart(){try{localStorage.setItem("hypermarket-cart",JSON.stringify([...cart.entries()]))}catch{}updateCartCount()}
     function restoreCart(){
       try{const saved=JSON.parse(localStorage.getItem("hypermarket-cart")||"[]");if(!Array.isArray(saved))return;
         saved.forEach(entry=>{if(!Array.isArray(entry)||entry.length!==2)return;const [id,quantity]=entry;const p=products.find(x=>String(x.id)===String(id));const qty=Math.floor(Number(quantity));
-          if(p&&p.inStock!==false&&originalPriceOf(p)!==null&&qty>0){const allowed=isSaleActive()?Math.min(1,qty):qty;if(!(isSaleActive()&&hasAlreadyUsed(id)))cart.set(String(id),allowed)}});
+          if(p&&p.inStock!==false&&originalPriceOf(p)!==null&&qty>0){cart.set(String(id),qty)}});
       }catch{}updateCartCount();
     }
     function updateCartCount(){const count=[...cart.values()].reduce((s,n)=>s+n,0);document.getElementById("cartCount").textContent=faNumber(count)}
@@ -312,9 +307,8 @@
       if(salePhase()==="upcoming"){showToast("حراج هنوز شروع نشده است؛ خرید از ساعت ۰۰:۰۰ فعال می‌شود.");return}
       if(salePhase()==="ended"){showToast("مهلت حراج ۴۸ ساعته به پایان رسیده است.");return}
       const key=String(p.id);
-      if(hasAlreadyUsed(key)){showToast("سهمیه این محصول برای این مشتری قبلاً استفاده شده است.");return}
-      if(cart.has(key)){showToast("در حراج، از هر محصول فقط یک عدد می‌توانید انتخاب کنید.");openCartModal();return}
-      cart.set(key,1);saveCart();productModal.classList.remove("show");selectedProductId=null;openCartModal();
+      cart.set(key,(cart.get(key)||0)+1);
+      saveCart();productModal.classList.remove("show");selectedProductId=null;openCartModal();
     }
     function renderPriceMarkup(p){
       const base=originalPriceOf(p);if(base===null)return "<span></span>";
@@ -331,8 +325,8 @@
       priceBox.innerHTML=base===null?"قیمت این محصول مشخص نشده است":(salePhase()!=="ended"?`<div class="sale-detail-prices"><del class="old-price">${money(base)}</del><strong class="new-price">${money(discountedPrice(p))}</strong></div>`:money(base));
       const stock=document.getElementById("detailStock");stock.textContent=p.inStock===false?"ناموجود":"موجود";stock.classList.toggle("out",p.inStock===false);
       const addButton=document.getElementById("detailAddToCart");
-      addButton.disabled=p.inStock===false||base===null||!isSaleActive()||(isSaleActive()&&hasAlreadyUsed(p.id));
-      addButton.textContent=!isSaleActive()?(salePhase()==="upcoming"?"خرید از شروع حراج فعال می‌شود":"مهلت حراج به پایان رسیده است"):hasAlreadyUsed(p.id)?"سهمیه این محصول استفاده شده":"افزودن به سبد خرید";
+      addButton.disabled=p.inStock===false||base===null||!isSaleActive();
+      addButton.textContent=!isSaleActive()?(salePhase()==="upcoming"?"خرید از شروع حراج فعال می‌شود":"مهلت حراج به پایان رسیده است"):"افزودن به سبد خرید";
       paymentModal.classList.remove("show");cartModal.classList.remove("show");productModal.classList.add("show");updateBodyScroll();
     }
     function closeProductModal(){productModal.classList.remove("show");selectedProductId=null;updateBodyScroll()}
@@ -344,7 +338,7 @@
       else{cartItemsBox.innerHTML=entries.map(({product:p,quantity})=>{
         const image=p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:"";
         const base=originalPriceOf(p),current=priceOf(p),priceMarkup=isSaleActive()?`<del class="old-price">${money(base)}</del> <b class="new-price">${money(current)}</b>`:money(current);
-        return `<article class="cart-row"><div class="cart-row-photo">${image}</div><div class="cart-row-info"><div class="cart-row-name">${esc(p.name)}</div><div class="cart-row-price">${priceMarkup} · جمع: ${money(current*quantity)}</div></div><div class="cart-row-side"><div class="qty-control" aria-label="تغییر تعداد"><button class="qty-btn" type="button" data-cart-action="increase" data-id="${esc(p.id)}" aria-label="افزایش تعداد" ${isSaleActive()?"disabled":""}>+</button><b class="qty-number">${faNumber(quantity)}</b><button class="qty-btn" type="button" data-cart-action="decrease" data-id="${esc(p.id)}" aria-label="کاهش تعداد">−</button></div><button class="remove-item" type="button" data-cart-action="remove" data-id="${esc(p.id)}">حذف کالا</button></div></article>`;
+        return `<article class="cart-row"><div class="cart-row-photo">${image}</div><div class="cart-row-info"><div class="cart-row-name">${esc(p.name)}</div><div class="cart-row-price">${priceMarkup} · جمع: ${money(current*quantity)}</div></div><div class="cart-row-side"><div class="qty-control" aria-label="تغییر تعداد"><button class="qty-btn" type="button" data-cart-action="increase" data-id="${esc(p.id)}" aria-label="افزایش تعداد">+</button><b class="qty-number">${faNumber(quantity)}</b><button class="qty-btn" type="button" data-cart-action="decrease" data-id="${esc(p.id)}" aria-label="کاهش تعداد">−</button></div><button class="remove-item" type="button" data-cart-action="remove" data-id="${esc(p.id)}">حذف کالا</button></div></article>`;
       }).join("")}
       document.getElementById("cartTotal").textContent=money(cartTotalValue());
       document.getElementById("checkoutBtn").disabled=!entries.length||!isSaleActive();
@@ -359,14 +353,12 @@
     async function copyText(value){
       try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value)}else{throw new Error("clipboard unavailable")}}
       catch{const area=document.createElement("textarea");area.value=value;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();const ok=document.execCommand("copy");area.remove();if(!ok)throw new Error("copy failed")}
-      const used=getUsedProducts();cartEntries().forEach(({product})=>used.add(String(product.id)));saveUsedProducts(used);
-      cart.clear();saveCart();renderCart();closePaymentModal();showToast("خلاصه سفارش کپی شد؛ سهمیه محصولات این سفارش ثبت شد.");
+      cart.clear();saveCart();renderCart();closePaymentModal();showToast("خلاصه سفارش کپی شد؛ می‌توانید دوباره محصولات دلخواهتان را انتخاب کنید.");
     }
 
     cartItemsBox.addEventListener("click",event=>{
       const button=event.target.closest("button[data-cart-action]");if(!button)return;const id=String(button.dataset.id),current=cart.get(id)||0;
       if(button.dataset.cartAction==="increase"){
-        if(isSaleActive()){showToast("در حراج ویژه، از هر محصول فقط یک عدد مجاز است.");return}
         cart.set(id,current+1)
       }
       if(button.dataset.cartAction==="decrease"){if(current<=1)cart.delete(id);else cart.set(id,current-1)}
