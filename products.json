@@ -105,7 +105,7 @@
     "description": "اسپری ضد تعریق زنانه رکسونا Invisible Pure با فرمول بدون الکل، ضد لک و ماندگاری ۴۸ ساعته، مناسب استفاده روزانه برای محافظت در برابر تعریق و کمک به حفظ حس تازگی و تمیزی.",
     "image": "./products/005.jpeg",
     "price": 1100000,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": 18,
@@ -1303,7 +1303,7 @@
     "description": "مایع ظرفشویی پریل اولترا با وزن ۳۷۵۰ گرم، مناسب شست‌وشوی انواع ظروف و کمک به از بین بردن چربی‌ها و باقی‌مانده‌های غذا.",
     "image": "./products/0156.jpeg",
     "price": 730000,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": 156,
@@ -1967,7 +1967,7 @@
     "description": "نرم کننده و خوشبو کننده لباس یوموش Yumoş بنفش \nبا رایحه لوتوس Lotus \nحجم 1440میل",
     "image": "./products/d4ec4584-6d19-45ca-a5e0-fbdca7119fe6.jpg",
     "price": 1300000,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": 229,
@@ -2651,7 +2651,7 @@
     "description": "",
     "image": "./products/40eb1952-d5a0-44d4-bf01-7af840c3b267.jpg",
     "price": 220000,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": 1796498681173,
